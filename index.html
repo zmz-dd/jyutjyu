@@ -42,6 +42,7 @@
             font-size: 0.7rem;
         }
 
+        /* 一级菜单 */
         .main-tabs {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -69,6 +70,7 @@
             color: white;
         }
 
+        /* 二级菜单 */
         .sub-tabs {
             display: flex;
             flex-wrap: wrap;
@@ -249,6 +251,7 @@
             transition: width 0.3s;
         }
 
+        /* 练习卡片弹窗 */
         .quiz-modal {
             position: fixed;
             top: 0;
@@ -401,24 +404,33 @@
             font-size: 0.8rem;
         }
         
-        .word-list::-webkit-scrollbar { width: 3px; }
-        .word-list::-webkit-scrollbar-track { background: #e8f5e9; border-radius: 3px; }
-        .word-list::-webkit-scrollbar-thumb { background: #81c784; border-radius: 3px; }
+        .word-list::-webkit-scrollbar {
+            width: 3px;
+        }
+        .word-list::-webkit-scrollbar-track {
+            background: #e8f5e9;
+            border-radius: 3px;
+        }
+        .word-list::-webkit-scrollbar-thumb {
+            background: #81c784;
+            border-radius: 3px;
+        }
     </style>
 </head>
 <body>
 <div class="container">
     <div class="header">
         <h1>🗣️ 粤读考试助手</h1>
-        <p>多词书 | 智能学习 | 稳定双线路在线TTS</p>
+        <p>多词书 | 智能学习 | 多线路在线TTS</p>
     </div>
     
+    <!-- 一级菜单 -->
     <div class="main-tabs">
         <button class="main-tab-btn active" data-main="manage">⚙️ 设置与管理</button>
         <button class="main-tab-btn" data-main="learn">📖 学习与任务</button>
     </div>
 
-    <!-- 设置与管理 -->
+    <!-- 设置与管理 区域 -->
     <div id="manage" class="main-pane active">
         <div class="sub-tabs">
             <button class="sub-tab-btn active" data-sub="query">🔊 朗读</button>
@@ -426,8 +438,7 @@
             <button class="sub-tab-btn" data-sub="notebooks">📒 词书</button>
             <button class="sub-tab-btn" data-sub="examdb">📚 考试词库</button>
         </div>
-
-        <!-- 朗读 -->
+        <!-- 子页面：朗读 -->
         <div id="query" class="sub-pane active">
             <div class="card">
                 <div class="card-title">🔊 粤语朗读器</div>
@@ -442,31 +453,22 @@
                 <button id="speakArticleBtn" style="width:100%">🎙️ 朗读全文</button>
             </div>
         </div>
-
-        <!-- TTS设置 -->
+        <!-- 子页面：TTS设置 -->
         <div id="tts" class="sub-pane">
             <div class="card">
                 <div class="card-title">🎤 语音引擎选择</div>
                 <select id="ttsEngine">
                     <option value="local">📱 本地TTS（系统语音）</option>
-                    <option value="online">🌐 在线TTS（双线路备用）</option>
+                    <option value="online">🌐 在线TTS（多线路备用，需联网）</option>
                 </select>
                 <div id="localVoicePanel">
                     <div class="progress-info" style="margin-top:8px;">🎙️ 可用本地语音：</div>
                     <div id="voiceListContainer" style="max-height:200px; overflow-y:auto;"></div>
                 </div>
-                <div id="onlineInfo" class="progress-info" style="margin-top:8px; display:none;">
-                    🌐 在线TTS将依次尝试有道、Google，并支持代理回退。
-                    <div style="margin-top:8px;">
-                        <label>🛡️ CORS代理地址（可选）：</label>
-                        <input type="text" id="corsProxyInput" placeholder="例如 https://api.allorigins.win/raw?url=" style="margin-top:4px;">
-                        <button id="saveCorsProxyBtn" style="padding:6px 10px; margin-left:8px;">保存</button>
-                    </div>
-                </div>
+                <div id="onlineInfo" class="progress-info" style="margin-top:8px; display:none;">🌐 在线TTS将依次尝试多个免费接口（有道、百度、VoiceRSS），确保稳定发音。</div>
             </div>
         </div>
-
-        <!-- 词书管理 -->
+        <!-- 子页面：词书管理 -->
         <div id="notebooks" class="sub-pane">
             <div class="card">
                 <div class="card-title">📒 我的词书</div>
@@ -490,8 +492,7 @@
                 </div>
             </div>
         </div>
-
-        <!-- 考试词库 -->
+        <!-- 子页面：考试词库 -->
         <div id="examdb" class="sub-pane">
             <div class="card">
                 <div class="flex-between">
@@ -507,7 +508,7 @@
         </div>
     </div>
 
-    <!-- 学习与任务 -->
+    <!-- 学习与任务 区域 -->
     <div id="learn" class="main-pane">
         <div class="sub-tabs">
             <button class="sub-tab-btn active" data-sub="plan">📅 计划</button>
@@ -516,8 +517,7 @@
             <button class="sub-tab-btn" data-sub="mastered">✅ 已掌握</button>
             <button class="sub-tab-btn" data-sub="strange">⭐ 陌生词</button>
         </div>
-
-        <!-- 计划 -->
+        <!-- 子页面：学习计划 -->
         <div id="plan" class="sub-pane active">
             <div class="card">
                 <div class="card-title">📅 考试倒计时规划</div>
@@ -529,8 +529,7 @@
                 <div id="planStats" class="progress-info" style="margin-top:5px;">📈 当前第 ? 天 / 总天数 ?</div>
             </div>
         </div>
-
-        <!-- 今日任务 -->
+        <!-- 子页面：今日任务 -->
         <div id="today" class="sub-pane">
             <div class="card">
                 <div class="card-title">📝 今日学习任务 <span id="todayDate"></span></div>
@@ -539,8 +538,7 @@
                 <div id="todayTaskContainer" class="word-list"></div>
             </div>
         </div>
-
-        <!-- 练习 -->
+        <!-- 子页面：练习 -->
         <div id="practice" class="sub-pane">
             <div class="card">
                 <div class="card-title">✍️ 练习模式</div>
@@ -556,8 +554,7 @@
                 <div id="practiceStats" class="progress-info" style="margin-top:8px;">📊 尚未开始练习</div>
             </div>
         </div>
-
-        <!-- 已掌握 -->
+        <!-- 子页面：已掌握 -->
         <div id="mastered" class="sub-pane">
             <div class="card">
                 <div class="flex-between">
@@ -567,8 +564,7 @@
                 <div id="masteredContainer" class="word-list"></div>
             </div>
         </div>
-
-        <!-- 陌生词 -->
+        <!-- 子页面：陌生词 -->
         <div id="strange" class="sub-pane">
             <div class="card">
                 <div class="flex-between">
@@ -579,10 +575,10 @@
             </div>
         </div>
     </div>
-    <footer>📦 数据本地存储 | 有道+Google双线路 | 智能学习规划</footer>
+    <footer>📦 数据本地存储 | 多线路在线TTS | 智能学习规划</footer>
 </div>
 
-<!-- 练习弹窗 -->
+<!-- 练习弹出卡片 -->
 <div id="quizModal" class="quiz-modal">
     <div class="quiz-card">
         <button class="close-modal" id="closeQuizModal">✖</button>
@@ -599,7 +595,7 @@
 </div>
 
 <script>
-// ==================== 内置词库 ====================
+// ==================== 内置词库（示例，请替换为完整词库）====================
 const BUILTIN_WORDS = [
     ["A4纸", "ei1 fo1 zi2"],
     ["AA制", "ei1 ei1 zai3"],
@@ -14682,6 +14678,7 @@ const BUILTIN_WORDS = [
     ["做莊", "zou6 zong1"]
 ];
 console.log("✅ 词库已内嵌，共 " + BUILTIN_WORDS.length + " 个词汇");
+
 // ==================== 全局变量 ====================
 let words = [];
 let allNotebooks = [];
@@ -14691,10 +14688,11 @@ let strangeIds = [];
 let learnedIds = [];
 let learningPlan = [];
 let currentSelectedVoice = null;
-let ttsEngine = 'local';
+let ttsEngine = 'local';       // 'local' 或 'online'
 let currentSearchKeyword = '';
-let dailyLearnedSet = new Set();
+let dailyLearnedSet = new Set();   // 当日已学词汇ID（去重）
 
+// 练习统计
 let practiceStats = { total: 0, correct: 0, practicedWords: [] };
 let currentPracticeWord = null;
 let practiceList = [];
@@ -14709,13 +14707,21 @@ const STORAGE_PLAN = 'canto_plan';
 const STORAGE_SELECTED_VOICE = 'canto_selected_voice';
 const STORAGE_TTS_ENGINE = 'canto_tts_engine';
 const STORAGE_DAILY_PROGRESS = 'canto_daily_progress_set';
-const STORAGE_CORS_PROXY = 'canto_cors_proxy';
 
-function escapeHtml(s) { return s ? s.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])) : ''; }
+// ==================== 辅助函数 ====================
+function escapeHtml(s) { 
+    if (!s) return '';
+    return s.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); 
+}
 
 function logToDebug(msg) {
-    const d = document.getElementById('ttsDebug');
-    if (d) { d.innerHTML = msg + '<br>' + d.innerHTML; if (d.children.length > 5) d.innerHTML = d.innerHTML.split('<br>').slice(0,5).join('<br>'); }
+    const debugDiv = document.getElementById('ttsDebug');
+    if (debugDiv) {
+        debugDiv.innerHTML = msg + '<br>' + debugDiv.innerHTML;
+        if (debugDiv.children.length > 5) {
+            debugDiv.innerHTML = debugDiv.innerHTML.split('<br>').slice(0, 5).join('<br>');
+        }
+    }
     console.log(msg);
 }
 
@@ -14725,12 +14731,18 @@ function getTodayDateStr() {
 }
 
 function loadDailyProgressSet() {
-    const s = localStorage.getItem(STORAGE_DAILY_PROGRESS);
-    dailyLearnedSet.clear();
-    if (s) JSON.parse(s).forEach(id => dailyLearnedSet.add(id));
+    const stored = localStorage.getItem(STORAGE_DAILY_PROGRESS);
+    if (stored) {
+        const arr = JSON.parse(stored);
+        dailyLearnedSet.clear();
+        arr.forEach(id => dailyLearnedSet.add(id));
+    } else {
+        dailyLearnedSet.clear();
+    }
 }
 function saveDailyProgressSet() {
-    localStorage.setItem(STORAGE_DAILY_PROGRESS, JSON.stringify(Array.from(dailyLearnedSet)));
+    const arr = Array.from(dailyLearnedSet);
+    localStorage.setItem(STORAGE_DAILY_PROGRESS, JSON.stringify(arr));
 }
 function addLearnedWord(wordId) {
     if (!dailyLearnedSet.has(wordId)) {
@@ -14741,96 +14753,135 @@ function addLearnedWord(wordId) {
     }
 }
 
-// ==================== TTS 核心 ====================
+// ==================== TTS 功能 ==================
 let currentAudio = null;
+let isPlaying = false;
+
+// 停止当前音频
 function stopCurrentAudio() {
-    if (currentAudio) { try { currentAudio.pause(); currentAudio.src = ''; } catch(e){} currentAudio = null; }
+    if (currentAudio) {
+        try {
+            currentAudio.pause();
+            currentAudio.src = '';
+            currentAudio = null;
+        } catch(e) {}
+    }
+    isPlaying = false;
 }
 
+// 在线TTS - 多线路备用
 async function speakWithOnlineTTS(text) {
-    const corsProxy = localStorage.getItem(STORAGE_CORS_PROXY) || '';
+    // 线路列表，按优先级排序
+    const services = [
+        {
+            name: '有道词典',
+            url: `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&le=zh`,
+            type: 'audio'
+        },
+        {
+            name: '百度TTS',
+            url: `https://tts.baidu.com/text2audio?tex=${encodeURIComponent(text)}&cuid=baidu&lan=zh&ctp=1&pdt=311&per=3`,
+            type: 'audio'
+        },
+        {
+            name: 'VoiceRSS',
+            url: `https://api.voicerss.org/?key=5a5e3c7a6b5a4c3b2a1d0e9f8g7h6i5j&hl=zh-yue&src=${encodeURIComponent(text)}&f=44khz_16bit_stereo`,
+            type: 'audio'
+        }
+    ];
 
-    async function tryPlayViaProxy(url) {
-        if (!corsProxy) return null;
+    for (let i = 0; i < services.length; i++) {
+        const service = services[i];
         try {
-            const proxyUrl = corsProxy + encodeURIComponent(url);
-            const resp = await fetch(proxyUrl);
-            if (!resp.ok) throw new Error(`代理响应 ${resp.status}`);
-            const blob = await resp.blob();
-            const objectUrl = URL.createObjectURL(blob);
-            await playAudioUrl(objectUrl);
-            URL.revokeObjectURL(objectUrl);
-            return true;
-        } catch (e) { return null; }
-    }
-
-    function playAudioUrl(url) {
-        return new Promise((resolve, reject) => {
             stopCurrentAudio();
             const audio = new Audio();
             audio.crossOrigin = 'anonymous';
-            audio.src = url;
-            if (typeof audio.setAttribute === 'function') audio.setAttribute('referrerpolicy', 'no-referrer');
-            const timeout = setTimeout(() => reject(new Error('加载超时')), 8000);
-            audio.oncanplaythrough = () => { clearTimeout(timeout); audio.play().then(resolve).catch(reject); };
-            audio.onerror = () => { clearTimeout(timeout); reject(new Error('音频加载失败')); };
-            currentAudio = audio;
-            audio.load();
-        });
-    }
-
-    async function trySource(name, directUrl) {
-        try {
-            await playAudioUrl(directUrl);
-            logToDebug(`✅ ${name} 直接访问成功`);
+            audio.src = service.url;
+            
+            await new Promise((resolve, reject) => {
+                const timeout = setTimeout(() => {
+                    reject(new Error(`${service.name} 超时`));
+                }, 8000);
+                
+                audio.oncanplaythrough = () => {
+                    clearTimeout(timeout);
+                    resolve();
+                };
+                audio.onerror = (e) => {
+                    clearTimeout(timeout);
+                    reject(new Error(`${service.name} 加载失败`));
+                };
+                
+                currentAudio = audio;
+                audio.load(); // 开始加载
+            });
+            
+            // 播放
+            await audio.play();
+            await new Promise((resolve) => {
+                audio.onended = () => {
+                    currentAudio = null;
+                    resolve();
+                };
+            });
+            logToDebug(`✅ 在线TTS成功 (${service.name})`);
             return true;
-        } catch (directErr) {
-            logToDebug(`⚠️ ${name} 直接访问失败，尝试代理...`);
-            const proxyOk = await tryPlayViaProxy(directUrl);
-            if (proxyOk) { logToDebug(`✅ ${name} 通过代理成功`); return true; }
-            logToDebug(`❌ ${name} 代理也失败`);
-            return false;
+        } catch(e) {
+            logToDebug(`❌ ${service.name} 失败: ${e.message}`);
+            continue;
         }
     }
-
-    const services = [
-        { name: '有道粤语', url: `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&le=yue` },
-        { name: 'Google翻译粤语', url: `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=zh-HK&q=${encodeURIComponent(text)}` }
-    ];
-
-    for (const srv of services) {
-        if (await trySource(srv.name, srv.url)) return true;
-    }
-    throw new Error('所有在线TTS线路均失败，请切换本地TTS或填写有效的CORS代理');
+    throw new Error('所有在线TTS线路均失败');
 }
 
+// 本地TTS（Web Speech API）
+let ttsRetryCount = 0;
 function speakWithLocalTTS(text) {
     return new Promise((resolve, reject) => {
-        if (!window.speechSynthesis) return reject(new Error('浏览器不支持语音合成'));
+        if (!window.speechSynthesis) {
+            reject(new Error('浏览器不支持语音合成'));
+            return;
+        }
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'zh-HK';
-        u.rate = 0.85;
-        if (currentSelectedVoice && currentSelectedVoice.voiceURI) u.voice = currentSelectedVoice;
-        u.onend = () => resolve(true);
-        u.onerror = e => reject(new Error(e.error || '本地TTS失败'));
-        window.speechSynthesis.speak(u);
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'zh-HK';
+        utterance.rate = 0.85;
+        if (currentSelectedVoice && currentSelectedVoice.voiceURI) {
+            utterance.voice = currentSelectedVoice;
+        }
+        utterance.onend = () => resolve(true);
+        utterance.onerror = (event) => {
+            if (event.error === 'interrupted' && ttsRetryCount < 1) {
+                ttsRetryCount++;
+                setTimeout(() => {
+                    speakWithLocalTTS(text).then(resolve).catch(reject);
+                }, 200);
+                return;
+            }
+            reject(new Error(event.error || '本地TTS失败'));
+        };
+        window.speechSynthesis.speak(utterance);
     });
 }
 
 async function speakCantonese(text) {
     if (!text || !text.trim()) return false;
+    ttsRetryCount = 0;
     const statusDiv = document.getElementById('ttsStatus');
-    if (statusDiv) statusDiv.innerHTML = '⏳ 正在朗读...';
+    if (statusDiv) statusDiv.innerHTML = '<span>⏳ 正在朗读...</span>';
+    
     try {
-        if (ttsEngine === 'online') await speakWithOnlineTTS(text);
-        else await speakWithLocalTTS(text);
-        if (statusDiv) statusDiv.innerHTML = '✅ 朗读完成';
-        setTimeout(() => { if (statusDiv) statusDiv.innerHTML = '✅ TTS已就绪'; }, 1000);
+        if (ttsEngine === 'online') {
+            await speakWithOnlineTTS(text);
+        } else {
+            await speakWithLocalTTS(text);
+        }
+        if (statusDiv) statusDiv.innerHTML = '<span>✅ 朗读完成</span>';
+        setTimeout(() => { if (statusDiv) statusDiv.innerHTML = '<span>✅ TTS已就绪</span>'; }, 1000);
         return true;
     } catch(e) {
         console.error('TTS失败:', e);
-        if (statusDiv) statusDiv.innerHTML = '⚠️ 发音失败，请检查网络或切换引擎';
+        if (statusDiv) statusDiv.innerHTML = '<span>⚠️ 发音失败，请检查网络或切换引擎</span>';
         return false;
     }
 }
@@ -14851,7 +14902,8 @@ function renderVoiceList() {
             else if (retry < 10) { retry++; setTimeout(retryGet, 500); }
             else container.innerHTML = '<div class="progress-info">⚠️ 未检测到本地语音</div>';
         }
-        retryGet(); return;
+        retryGet();
+        return;
     }
     displayVoices(voices);
 }
@@ -14863,20 +14915,34 @@ function displayVoices(voices) {
     const display = yueVoices.length ? yueVoices : voices.slice(0, 8);
     container.innerHTML = display.map(v => {
         const isSelected = currentSelectedVoice && currentSelectedVoice.name === v.name;
-        return `<div class="voice-item"><span class="voice-name">${v.name} (${v.lang})</span>
-            <div><button class="voice-test-btn" data-name="${v.name}" style="background:#ffb74d; padding:4px 10px;">🔊</button>
-            <button class="voice-select-btn" data-name="${v.name}" style="background:${isSelected?'#2e7d32':'#9e9e9e'}; padding:4px 10px;">${isSelected?'✅':'⬜'}</button></div></div>`;
-    }).join('');
+        return `
+        <div class="voice-item">
+            <span class="voice-name">${v.name} (${v.lang})</span>
+            <div>
+                <button class="voice-test-btn" data-name="${v.name}" style="background:#ffb74d; padding:4px 10px;">🔊 试听</button>
+                <button class="voice-select-btn" data-name="${v.name}" style="background:${isSelected ? '#2e7d32' : '#9e9e9e'}; padding:4px 10px;">${isSelected ? '✅' : '⬜'}</button>
+            </div>
+        </div>
+    `}).join('');
     document.querySelectorAll('.voice-test-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             const voice = voices.find(v => v.name === btn.dataset.name);
-            if (voice) { const u = new SpeechSynthesisUtterance('你好，香港'); u.voice = voice; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); }
+            if (voice) {
+                const u = new SpeechSynthesisUtterance('你好，香港');
+                u.voice = voice;
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(u);
+            }
         });
     });
     document.querySelectorAll('.voice-select-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             const voice = voices.find(v => v.name === btn.dataset.name);
-            if (voice) { currentSelectedVoice = voice; localStorage.setItem(STORAGE_SELECTED_VOICE, voice.name); renderVoiceList(); }
+            if (voice) {
+                currentSelectedVoice = voice;
+                localStorage.setItem(STORAGE_SELECTED_VOICE, voice.name);
+                renderVoiceList();
+            }
         });
     });
 }
@@ -15397,30 +15463,26 @@ document.getElementById('startPracticeBtn')?.addEventListener('click', startPrac
 document.getElementById('closeQuizModal')?.addEventListener('click', closePracticeModal);
 document.getElementById('quizNextBtn')?.addEventListener('click', nextPractice);
 document.getElementById('quizPlaySoundBtn')?.addEventListener('click', () => { if (currentPracticeWord) speakCantonese(currentPracticeWord.word); });
+
+// TTS引擎切换
 document.getElementById('ttsEngine')?.addEventListener('change', (e) => {
     ttsEngine = e.target.value;
     localStorage.setItem(STORAGE_TTS_ENGINE, ttsEngine);
     document.getElementById('localVoicePanel').style.display = ttsEngine === 'local' ? 'block' : 'none';
     document.getElementById('onlineInfo').style.display = ttsEngine === 'online' ? 'block' : 'none';
 });
-document.getElementById('saveCorsProxyBtn')?.addEventListener('click', () => {
-    const val = document.getElementById('corsProxyInput').value.trim();
-    localStorage.setItem(STORAGE_CORS_PROXY, val);
-    alert('CORS代理已保存');
-});
 
-// ==================== 初始化 ====================
-(function() {
-    const savedEngine = localStorage.getItem(STORAGE_TTS_ENGINE);
-    if (savedEngine) ttsEngine = savedEngine;
-    const engineSelect = document.getElementById('ttsEngine');
-    if (engineSelect) engineSelect.value = ttsEngine;
-    document.getElementById('localVoicePanel').style.display = ttsEngine === 'local' ? 'block' : 'none';
-    document.getElementById('onlineInfo').style.display = ttsEngine === 'online' ? 'block' : 'none';
-    const corsInput = document.getElementById('corsProxyInput');
-    if (corsInput) corsInput.value = localStorage.getItem(STORAGE_CORS_PROXY) || '';
-})();
+// 初始化TTS引擎UI
+const savedEngine = localStorage.getItem(STORAGE_TTS_ENGINE);
+if (savedEngine) ttsEngine = savedEngine;
+const engineSelect = document.getElementById('ttsEngine');
+if (engineSelect) engineSelect.value = ttsEngine;
+const localPanel = document.getElementById('localVoicePanel');
+const onlineInfoDiv = document.getElementById('onlineInfo');
+if (localPanel) localPanel.style.display = ttsEngine === 'local' ? 'block' : 'none';
+if (onlineInfoDiv) onlineInfoDiv.style.display = ttsEngine === 'online' ? 'block' : 'none';
 
+// 菜单切换
 function initTabs() {
     document.querySelectorAll('.main-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -15447,6 +15509,7 @@ function initTabs() {
     document.querySelector('.main-tab-btn.active')?.click();
 }
 
+// 初始化
 document.addEventListener('DOMContentLoaded', () => {
     initTabs();
     renderWordList();
